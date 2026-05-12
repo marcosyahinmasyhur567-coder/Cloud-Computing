@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What To Eat — Pilih Makananmu</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    if(localStorage.getItem("isLogin") !== "true") window.location.href = "login.html";
+  </script>
+</head>
+<body>
+  <!-- Mesh Background -->
+  <div class="mesh-bg">
+    <div class="mesh-blob blob-1"></div>
+    <div class="mesh-blob blob-2"></div>
+    <div class="mesh-blob blob-3"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Floating Navbar -->
+    <nav class="nav-floating glass">
+      <div class="nav-brand">
+        🍽️ What To <span>Eat</span>
+      </div>
+      <div class="nav-actions">
+        <button class="logout-link" onclick="logout()">Logout</button>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+      <h1 class="text-gradient">Mau makan apa <br><span>hari ini?</span></h1>
+      <p>Pilih mood kamu di bawah ini, dan biarkan kami menemukan hidangan yang sempurna untukmu.</p>
+    </header>
+
+    <!-- Mood Selection Grid -->
+    <section class="mood-section">
+      <div class="mood-card glass glass-hover mood-happy" onclick="getMoodFood('happy', this)">
+        <div class="mood-emoji">😊</div>
+        <div class="mood-info">
+          <h3>Happy</h3>
+          <p>Lagi senang banget</p>
+        </div>
+      </div>
+
+      <div class="mood-card glass glass-hover mood-sad" onclick="getMoodFood('sad', this)">
+        <div class="mood-emoji">😭</div>
+        <div class="mood-info">
+          <h3>Sad</h3>
+          <p>Butuh comfort food</p>
+        </div>
+      </div>
+
+      <div class="mood-card glass glass-hover mood-lazy" onclick="getMoodFood('lazy', this)">
+        <div class="mood-emoji">😴</div>
+        <div class="mood-info">
+          <h3>Lazy</h3>
+          <p>Males keluar rumah</p>
+        </div>
+      </div>
+
+      <div class="mood-card glass glass-hover mood-hungry" onclick="getMoodFood('hungry', this)">
+        <div class="mood-emoji">🔥</div>
+        <div class="mood-info">
+          <h3>Hungry</h3>
+          <p>Lapar banget parah</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Result Reveal Area -->
+    <div id="result" class="result-reveal"></div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>
